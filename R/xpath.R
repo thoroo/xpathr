@@ -126,13 +126,23 @@ xpath_get_index <- function(root, nodeset) {
 #' specified tags.
 #'
 #' @param tags A character vector of tags to check for.
+#' @param attr An optional attribute name. By default, the expression checks
+#'   the node's string value.
 #'
 #' @return A string representing the XPath expression.
 #'
 #' @examples
 #' xpath_contains(c("class", "id"))
+#' xpath_contains("active", attr = "class")
 #'
 #' @export
-xpath_contains <- function(tags) {
-  glue::glue_collapse(glue::glue('contains(., "{tags}")'), sep = " or ")
+xpath_contains <- function(tags, attr = NULL) {
+  if (is.null(attr)) {
+    target <- "."
+  } else {
+    stopifnot(length(attr) == 1)
+    target <- paste0("@", attr)
+  }
+
+  glue::glue_collapse(glue::glue('contains({target}, "{tags}")'), sep = " or ")
 }

@@ -5,10 +5,13 @@
 \title{Creates an XPath expression that checks if a node contains any of the
 specified tags.}
 \usage{
-xpath_contains(tags)
+xpath_contains(tags, attr = NULL)
 }
 \arguments{
 \item{tags}{A character vector of tags to check for.}
+
+\item{attr}{An optional attribute name. By default, the expression checks
+the node's string value.}
 }
 \value{
 A string representing the XPath expression.
@@ -19,5 +22,6 @@ specified tags.
 }
 \examples{
 xpath_contains(c("class", "id"))
+xpath_contains("active", attr = "class")
 
 }

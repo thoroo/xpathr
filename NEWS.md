@@ -1,3 +1,7 @@
+# xpathr (development version)
+
+* Add an optional `attr` argument to `xpath_contains()` to match against an attribute.
+
 # xpathr 0.1.0
 
 * Add `xpath_contains` that returns XPath expression that contains a set of tags
